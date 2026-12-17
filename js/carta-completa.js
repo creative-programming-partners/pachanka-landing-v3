@@ -24,7 +24,8 @@ export function pintarCategoria() {
   if (!cat) return;
   let i = 0;
   bodyEl.innerHTML = cat.groups.map(g => {
-    const title = g.es ? `<h3 class="mp-group">${esc(nameOf(g))}</h3>` : '';
+    const title = (g.es ? `<h3 class="mp-group">${esc(nameOf(g))}</h3>` : '')
+      + (g.nota ? `<p class="mp-note">${esc(nameOf(g.nota))}</p>` : '');
     const items = g.items.map(it => {
       const n = nameOf(it), d = descOf(it);
       return `<li class="mp-item" style="--i:${Math.min(i++, 14)}"><div class="mp-row"><span class="mp-name">${esc(n)}</span><span class="mp-dots"></span><span class="mp-price">${money(it.p)}</span></div>${d ? `<p class="mp-desc">${esc(d)}</p>` : ''}</li>`;
